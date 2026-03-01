@@ -52,8 +52,12 @@ class ArticleController extends Controller
 
         // Handle file upload
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('articles', 'public');
-            $validated['image_url'] = $path;
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+
+            $file->move(public_path('storage/articles'), $filename);
+
+            $validated['image_url'] = 'storage/articles/' . $filename;
         }
 
         $validated['is_published'] = (bool) ($validated['is_published'] ?? false);
